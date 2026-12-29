@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pate Đẹt — Sổ Công Thức &amp; Tính Định Lượng</title>
+  <meta name="description" content="Trang ghi công thức và tính định lượng linh hoạt cho Pate Đẹt — pate tươi dưỡng lông cho mèo. Không chất bảo quản · Không muối · Không gan." />
+  <link rel="icon" type="image/png" href="assets/pate-det-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Coiny&family=Patrick+Hand&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("pateDet_theme_v1");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#appMain">Chuyển thẳng tới nội dung chính</a>
+
+  <!-- TOP STICKY NAVIGATION -->
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand-link" href="#dinh-luong" data-goto-view="dinh-luong">
+        <img class="brand-logo" src="assets/pate-det-logo.png" alt="Logo Pate Đẹt" width="42" height="42" />
+        <span class="brand-text">
+          <span class="brand-name">Pate Đẹt</span>
+          <span class="brand-tag">Sổ công thức &amp; định lượng</span>
+        </span>
+      </a>
+
+      <!-- DESKTOP 4-BRANCH TAB SWITCHER -->
+      <nav class="nav-links" aria-label="4 nhánh chức năng chính">
+        <button type="button" class="nav-link is-current" data-view-tab="dinh-luong" aria-current="page">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+            <line x1="8" y1="6" x2="16" y2="6"></line>
+            <line x1="8" y1="10" x2="10" y2="10"></line>
+            <line x1="14" y1="10" x2="16" y2="10"></line>
+            <line x1="8" y1="14" x2="10" y2="14"></line>
+            <line x1="14" y1="14" x2="16" y2="14"></line>
+            <line x1="8" y1="18" x2="16" y2="18"></line>
+          </svg>
+          <span>Định lượng</span>
+        </button>
+
+        <button type="button" class="nav-link" data-view-tab="quy-trinh">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          <span>Quy trình nấu</span>
+          <span class="nav-step-pill" id="navStepBadge" hidden>0/4</span>
+        </button>
+
+        <button type="button" class="nav-link" data-view-tab="bao-quan">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <span>Bảo quản</span>
+        </button>
+
+        <button type="button" class="nav-link" data-view-tab="nhat-ky">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span>Nhật ký</span>
+          <span class="nav-count" id="navBatchCount" hidden>0</span>
+        </button>
+      </nav>
+
+      <div class="nav-utilities">
+        <button
+          type="button"
+          class="icon-btn"
+          id="btnThemeToggle"
+          aria-label="Chuyển giao diện sáng hoặc tối"
+          aria-pressed="false"
+          title="Đổi giao diện Sáng / Tối"
+        >
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container app-workspace" id="appMain">
+    <!-- =====================================================
+         VIEW 1: ĐỊNH LƯỢNG (DEFAULT SCREEN)
+         ===================================================== -->
+    <section class="view-screen is-active" id="view-dinh-luong" data-view="dinh-luong" aria-labelledby="calc-heading">
+      <!-- COMPACT BRAND INTRO BANNER -->
+      <div class="intro-banner">
+        <div class="intro-banner-main">
+          <div class="intro-mascot">
+            <img src="assets/pate-det-logo.png" alt="Mascot mèo Pate Đẹt" width="60" height="60" />
+          </div>
+          <div class="intro-copy">
+            <div class="intro-title-row">
+              <h1 class="intro-title" id="calc-heading">Bộ tính định lượng Pate Đẹt</h1>
+              <span class="intro-kicker">4 vị nghiên cứu · Kết cấu mềm mịn</span>
+            </div>
+            <p class="intro-desc">
+              Chọn 1 trong 4 vị (<strong>Gà Cá Hồi, Cá Hồi, Tôm, Heo</strong>) với kết cấu mềm mịn dễ liếm, rồi nhập khối lượng thành phẩm hoặc nguyên liệu sẵn có — phiếu đi chợ và 4 bước nấu sẽ tự cập nhật.
+            </p>
+            <div class="pledge-row" aria-label="Cam kết 3 Không">
+              <span class="pledge-pill">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Không chất bảo quản
+              </span>
+              <span class="pledge-pill">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Không muối &amp; gia vị
+              </span>
+              <span class="pledge-pill">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Không gan
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="intro-baseline-box">
+          <div class="intro-baseline-top">
+            <span>Công thức đang chọn</span>
+            <strong id="baselineFlavorTitle">Vị Gà Cá Hồi · 500g</strong>
+          </div>
+          <p id="baselineFlavorSummary">180g ức gà · 60g cá hồi · 140g tim · 40g lòng đỏ · 30g bí đỏ · 50ml nước</p>
+          <button type="button" class="link-btn" id="btnApplyBaseline">
+            Đặt về mẻ 500g vị này
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2-COLUMN CALCULATOR WORKBENCH -->
+      <div class="calc-grid">
+        <!-- LEFT COLUMN: STRUCTURED 3-STEP CONTROLS -->
+        <div class="control-stack">
+          <!-- BLOCK 1: 4 FLAVOR PRESETS & ADVANCED RATIOS -->
+          <div class="card control-card">
+            <div class="block-header">
+              <span class="block-index" aria-hidden="true">1</span>
+              <div>
+                <h2 class="block-title">Chọn hương vị Pate Đẹt (4 vị mềm mịn)</h2>
+                <p class="block-sub">Công thức nghiên cứu chuẩn 3 Không, dùng lòng đỏ trứng chín &amp; độ ẩm mềm mượt dễ liếm</p>
+              </div>
+            </div>
+
+            <div class="preset-grid" id="presetGrid"></div>
+
+            <details class="ratio-details" id="ratioDetails">
+              <summary>
+                <span class="ratio-summary-title">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="4" y1="21" x2="4" y2="14"></line>
+                    <line x1="4" y1="10" x2="4" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12" y2="3"></line>
+                    <line x1="20" y1="21" x2="20" y2="16"></line>
+                    <line x1="20" y1="12" x2="20" y2="3"></line>
+                    <line x1="1" y1="14" x2="7" y2="14"></line>
+                    <line x1="9" y1="8" x2="15" y2="8"></line>
+                    <line x1="17" y1="16" x2="23" y2="16"></line>
+                  </svg>
+                  Tùy chỉnh tỉ lệ % từng nguyên liệu
+                </span>
+                <span class="ratio-sum-badge" id="ratioSumBadge">Tổng: 100%</span>
+              </summary>
+              <div class="ratio-sliders" id="ratioSliders"></div>
+              <div class="inline-actions">
+                <button type="button" class="btn btn-blue btn-sm" id="btnNormalizeRatios">
+                  Chuẩn hóa về 100%
+                </button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btnResetRatios">
+                  Về chuẩn vị đang chọn
+                </button>
+              </div>
+            </details>
+          </div>
+
+          <!-- BLOCK 2: MODE & QUANTITY -->
+          <div class="card control-card">
+            <div class="block-header">
+              <span class="block-index" aria-hidden="true">2</span>
+              <div>
+                <h2 class="block-title">Chọn cách tính &amp; nhập khối lượng</h2>
+                <p class="block-sub">Tính theo tổng pate muốn làm, theo 1 món thịt/cá/tôm sẵn có, hoặc tự cân từng món</p>
+              </div>
+            </div>
+
+            <div class="mode-tabs" role="tablist" aria-label="Chế độ tính định lượng">
+              <button type="button" class="mode-tab" role="tab" id="tab-total" aria-selected="true" aria-controls="panel-total" data-mode="total">
+                <strong>Theo thành phẩm</strong>
+                <span>Muốn nấu 500g, 1kg...</span>
+              </button>
+              <button type="button" class="mode-tab" role="tab" id="tab-anchor" aria-selected="false" aria-controls="panel-anchor" data-mode="anchor" tabindex="-1">
+                <strong>Theo 1 nguyên liệu</strong>
+                <span>Có sẵn gà, cá, tôm, heo</span>
+              </button>
+              <button type="button" class="mode-tab" role="tab" id="tab-custom" aria-selected="false" aria-controls="panel-custom" data-mode="custom" tabindex="-1">
+                <strong>Tự nhập từng món</strong>
+                <span>Kiểm tra độ cân đối</span>
+              </button>
+            </div>
+
+            <!-- MODE A: BY TARGET TOTAL WEIGHT -->
+            <div class="mode-panel is-active" id="panel-total" role="tabpanel" aria-labelledby="tab-total">
+              <div class="field-group">
+                <label class="field-label" for="totalWeightInput">Tổng pate thành phẩm muốn làm</label>
+                <div class="stepper-row">
+                  <button type="button" class="stepper-btn" id="btnStepDown" aria-label="Giảm 50 gram">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    <span>50g</span>
+                  </button>
+                  <div class="input-wrap input-wrap--hero">
+                    <input
+                      id="totalWeightInput"
+                      class="num-input num-input--has-unit num-input--big"
+                      type="number"
+                      min="50"
+                      max="20000"
+                      step="10"
+                      value="500"
+                      inputmode="numeric"
+                    />
+                    <span class="input-unit">gram</span>
+                  </div>
+                  <button type="button" class="stepper-btn" id="btnStepUp" aria-label="Tăng 50 gram">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    <span>50g</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="field-group field-group--flush">
+                <span class="field-hint">Chọn nhanh cỡ mẻ phổ biến:</span>
+                <div class="chip-row" id="quickTotalChips">
+                  <button type="button" class="chip" data-total="250">250g</button>
+                  <button type="button" class="chip is-active" data-total="500">500g · Chuẩn</button>
+                  <button type="button" class="chip" data-total="750">750g</button>
+                  <button type="button" class="chip" data-total="1000">1kg</button>
+                  <button type="button" class="chip" data-total="1500">1,5kg</button>
+                  <button type="button" class="chip" data-total="2000">2kg</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- MODE B: BY ONE ANCHOR INGREDIENT -->
+            <div class="mode-panel" id="panel-anchor" role="tabpanel" aria-labelledby="tab-anchor">
+              <div class="anchor-grid">
+                <div class="field-group field-group--flush">
+                  <label class="field-label" for="anchorKeySelect">Nguyên liệu đang có sẵn</label>
+                  <select id="anchorKeySelect" class="select-input"></select>
+                </div>
+
+                <div class="field-group field-group--flush">
+                  <label class="field-label" for="anchorValueInput" id="anchorValueLabel">Số gram đang có</label>
+                  <div class="input-wrap">
+                    <input
+                      id="anchorValueInput"
+                      class="num-input num-input--has-unit num-input--big"
+                      type="number"
+                      min="1"
+                      max="20000"
+                      step="10"
+                      value="300"
+                      inputmode="decimal"
+                    />
+                    <span class="input-unit" id="anchorUnit">g</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="anchor-quick-wrap">
+                <span class="field-hint">Điền nhanh:</span>
+                <div class="chip-row" id="quickAnchorChips"></div>
+              </div>
+
+              <p class="panel-note">
+                Ví dụ: Đang sẵn <strong>250g cá hồi</strong>, <strong>200g tôm bóc vỏ</strong> hoặc <strong>350g ức gà</strong> — nhập vào đây để tự chia đủ các món còn lại theo đúng vị đã chọn.
+              </p>
+            </div>
+
+            <!-- MODE C: MANUAL CUSTOM WEIGHTS -->
+            <div class="mode-panel" id="panel-custom" role="tabpanel" aria-labelledby="tab-custom">
+              <p class="panel-note panel-note--top">
+                Nhập khối lượng thực tế từng món đang có trong tủ lạnh — hệ thống tự cộng tổng thành phẩm, tính % thực tế và cảnh báo nếu món nào lệch chuẩn.
+              </p>
+              <div class="custom-grid" id="customInputsGrid"></div>
+              <div class="inline-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="btnCopyFromComputed">
+                  Điền từ mẻ chuẩn đang tính
+                </button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btnResetCustom">
+                  Đặt lại 500g vị đang chọn
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- BLOCK 3: EGG YOLK & PORTION SETTINGS -->
+          <div class="card control-card">
+            <div class="block-header">
+              <span class="block-index" aria-hidden="true">3</span>
+              <div>
+                <h2 class="block-title">Quy đổi lòng đỏ trứng &amp; chia phần</h2>
+                <p class="block-sub">Tính chính xác số lòng đỏ trứng chín và số hộp / túi zip cần chuẩn bị</p>
+              </div>
+            </div>
+
+            <div class="mini-settings">
+              <div class="field-group field-group--flush">
+                <label class="field-label" for="eggWeightSelect">Khối lượng 1 lòng đỏ trứng chín</label>
+                <select id="eggWeightSelect" class="select-input">
+                  <option value="16">Trứng gà ta nhỏ (~16g / lòng đỏ)</option>
+                  <option value="20" selected>Trứng vừa chuẩn (~20g / lòng đỏ)</option>
+                  <option value="23">Trứng lớn (~23g / lòng đỏ)</option>
+                </select>
+              </div>
+
+              <div class="field-group field-group--flush">
+                <label class="field-label" for="portionInput">Định lượng mỗi hộp / túi</label>
+                <div class="input-wrap">
+                  <input
+                    id="portionInput"
+                    class="num-input num-input--has-unit"
+                    type="number"
+                    min="20"
+                    max="1000"
+                    step="10"
+                    value="100"
+                    inputmode="numeric"
+                  />
+                  <span class="input-unit">g / phần</span>
+                </div>
+                <div class="chip-row chip-row--compact" id="quickPortionChips">
+                  <button type="button" class="chip chip--sm" data-portion="80">80g</button>
+                  <button type="button" class="chip chip--sm is-active" data-portion="100">100g</button>
+                  <button type="button" class="chip chip--sm" data-portion="125">125g</button>
+                  <button type="button" class="chip chip--sm" data-portion="150">150g</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: STICKY LIVE KITCHEN TICKET -->
+        <aside class="result-sticky" aria-label="Kết quả tính định lượng">
+          <div class="result-card" aria-live="polite">
+            <div class="result-header">
+              <div class="result-header-top">
+                <span class="result-kicker">Phiếu nguyên liệu mẻ nấu</span>
+                <span class="meta-pill meta-pill--warm" id="outputPresetName">Chuẩn dưỡng lông</span>
+              </div>
+
+              <div class="result-hero-row">
+                <div>
+                  <div class="total-weight" id="outputTotalWeight">500g</div>
+                  <div class="total-caption">Tổng thành phẩm dự kiến</div>
+                </div>
+                <div class="portion-callout">
+                  <strong id="outputPortions">5 phần × 100g</strong>
+                  <span id="outputFeedingHint">~3–4 ngày ăn (1 mèo lớn)</span>
+                </div>
+              </div>
+
+              <div class="comp-bar-wrap">
+                <div class="comp-bar" id="compositionBar" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <div class="result-body">
+              <div class="feedback-list" id="feedbackList"></div>
+
+              <div class="ingredient-list" id="ingredientOutputList"></div>
+
+              <div class="chart-panel">
+                <div class="chart-panel-head">
+                  <h3 class="chart-panel-title">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+                      <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+                    </svg>
+                    Biểu đồ cơ cấu khẩu phần
+                  </h3>
+                  <span class="chart-panel-sub">Tỉ lệ thực tế theo gram</span>
+                </div>
+                <div class="chart-wrap">
+                  <div class="donut-box">
+                    <svg class="donut-svg" viewBox="0 0 120 120" id="donutSvg" role="img" aria-label="Biểu đồ tỉ lệ nguyên liệu"></svg>
+                    <div class="donut-center">
+                      <strong id="donutTotalLabel">500g</strong>
+                      <span>tổng mẻ</span>
+                    </div>
+                  </div>
+                  <div class="legend-list" id="donutLegend"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="result-actions">
+              <button type="button" class="btn btn-primary" data-goto-view="quy-trinh">
+                <span>Bắt đầu nấu 4 bước</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+              <button type="button" class="btn btn-secondary" id="btnCopyList">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                Copy đơn chợ
+              </button>
+              <button type="button" class="btn btn-ghost" id="btnJumpSave">
+                Lưu mẻ
+              </button>
+              <button type="button" class="btn btn-ghost" id="btnPrint" title="In phiếu công thức hoặc xuất PDF">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                  <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+                In
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         VIEW 2: QUY TRÌNH NẤU (DEDICATED KITCHEN MODE)
+         ===================================================== -->
+    <section class="view-screen" id="view-quy-trinh" data-view="quy-trinh" aria-labelledby="recipe-heading" hidden>
+      <div class="view-top-bar">
+        <div>
+          <span class="section-step-badge">Chế độ đứng bếp</span>
+          <h1 class="section-title" id="recipe-heading">Quy trình 4 bước hấp &amp; xay Pate Đẹt</h1>
+          <p class="section-desc">
+            Định lượng trong từng bước đã đồng bộ tự động theo mẻ bạn đang tính. Chạm vào từng bước để đánh dấu hoàn thành.
+          </p>
+        </div>
+
+        <div class="active-batch-pill">
+          <div class="active-batch-text">
+            <span>Mẻ đang áp dụng</span>
+            <strong id="cookBatchSummary">500g · Chuẩn dưỡng lông</strong>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" data-goto-view="dinh-luong">
+            Đổi định lượng
+          </button>
+        </div>
+      </div>
+
+      <div class="kitchen-grid">
+        <!-- LEFT: 4-STEP CHECKLIST -->
+        <div class="card steps-card">
+          <div class="steps-toolbar">
+            <div class="steps-progress-meta">
+              <span class="progress-pill" id="stepsProgress">0 / 4 bước hoàn tất</span>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="stepsProgressBar" style="width: 0%"></div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnResetSteps">
+              Làm mới checklist
+            </button>
+          </div>
+
+          <div class="step-list" id="stepList">
+            <!-- Populated dynamically by app.js -->
+          </div>
+
+          <div class="steps-footer-bar">
+            <button type="button" class="btn btn-ghost" data-goto-view="bao-quan">
+              Xem hướng dẫn bảo quản
+            </button>
+            <button type="button" class="btn btn-primary" id="btnFinishToLog">
+              Nấu xong · Lưu vào Nhật ký
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT: STICKY KITCHEN PREP TRAY -->
+        <aside class="prep-tray-sticky">
+          <div class="card prep-tray-card">
+            <div class="prep-tray-head">
+              <h2 class="card-title" style="margin-bottom:4px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                  <line x1="3" y1="6" x2="21" y2="6"></line>
+                  <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+                Khay nguyên liệu cần chuẩn bị
+              </h2>
+              <p class="block-sub" id="prepTraySub">Bày sẵn các món của vị đang chọn lên bàn bếp trước khi bật bếp hấp</p>
+            </div>
+
+            <div class="prep-tray-list" id="kitchenPrepList"></div>
+
+            <div class="prep-tray-note" id="kitchenPrepNote">
+              <strong>Nhắc nhanh an toàn:</strong> Tuyệt đối không nêm muối, hạt nêm hay nước mắm. Hấp cách thủy để giữ trọn nước ngọt xay ra kết cấu mềm mịn.
+            </div>
+
+            <div class="inline-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="btnCopyListKitchen">
+                Copy đơn nguyên liệu
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnPrintKitchen">
+                In công thức
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         VIEW 3: BẢO QUẢN & LƯU Ý DINH DƯỠNG (DEDICATED GUIDE)
+         ===================================================== -->
+    <section class="view-screen" id="view-bao-quan" data-view="bao-quan" aria-labelledby="storage-heading" hidden>
+      <div class="view-top-bar">
+        <div>
+          <span class="section-step-badge">An toàn thực phẩm tươi</span>
+          <h1 class="section-title" id="storage-heading">Cẩm nang bảo quản &amp; Dinh dưỡng dưỡng lông</h1>
+          <p class="section-desc">
+            Vì Pate Đẹt giữ chuẩn 3 Không (không chất bảo quản, không muối, không gan), việc chia hộp và giữ nhiệt độ lạnh đúng chuẩn quyết định độ tươi ngon.
+          </p>
+        </div>
+
+        <div class="active-batch-pill">
+          <div class="active-batch-text">
+            <span>Gợi ý theo mẻ hiện tại</span>
+            <strong id="storageBatchSummary">500g · 5 phần × 100g</strong>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" data-goto-view="dinh-luong">
+            Đổi cỡ hộp
+          </button>
+        </div>
+      </div>
+
+      <div class="storage-screen-grid">
+        <!-- LEFT: STORAGE TEMPERATURE & PERSONALIZED PLAN -->
+        <div class="storage-card">
+          <div class="storage-head">
+            <div class="storage-fridge-wrap">
+              <img class="storage-fridge" src="assets/fridge.png" alt="Minh họa tủ lạnh bảo quản Pate Đẹt" width="68" height="68" />
+            </div>
+            <div>
+              <span class="storage-kicker">Pate tươi 100% không chất bảo quản</span>
+              <h2 class="storage-title">4 mốc nhiệt độ &amp; thời gian vàng</h2>
+            </div>
+          </div>
+
+          <div class="storage-plan-callout" id="storageDynamicPlan">
+            <!-- Populated dynamically with smart fridge/freezer split for current batch -->
+          </div>
+
+          <div class="storage-grid">
+            <div class="storage-tile">
+              <span class="storage-badge">Ngăn mát · 0–4°C</span>
+              <strong>Dùng ngon nhất 2–3 ngày</strong>
+              <p>Đậy hộp kín khí hoàn toàn. Có thể giữ tối đa 6–7 ngày nếu chia hộp riêng từng bữa và tủ lạnh đủ sâu nhiệt.</p>
+            </div>
+
+            <div class="storage-tile">
+              <span class="storage-badge">Ngăn đông · -18°C</span>
+              <strong>Tốt nhất trong 1 tháng</strong>
+              <p>Chia sẵn từng hộp nhỏ hoặc cho vào túi zip ép phẳng thành tấm mỏng để rã đông nhanh, không cần mở hộp lớn nhiều lần.</p>
+            </div>
+
+            <div class="storage-tile">
+              <span class="storage-badge">Rã đông an toàn</span>
+              <strong>Dùng hết trong 24 giờ</strong>
+              <p>Chuyển hộp từ ngăn đông xuống ngăn mát từ tối hôm trước. Tuyệt đối không cấp đông lại phần pate đã rã đông.</p>
+            </div>
+
+            <div class="storage-tile">
+              <span class="storage-badge">Khi cho mèo ăn</span>
+              <strong>Hâm ấm nhẹ 35–38°C</strong>
+              <p>Ngâm hộp qua bát nước ấm hoặc hâm vi sóng vài giây rồi đảo đều để dậy hương cá hồi, tránh cho ăn lạnh buốt từ tủ.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: 3 KHÔNG & COAT NUTRITION SCIENCE -->
+        <div class="card tips-card">
+          <h2 class="card-title">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            Nguyên tắc 3 Không &amp; Lưu ý dưỡng lông
+          </h2>
+
+          <div class="stamps-row" aria-label="Cam kết 3 Không của Pate Đẹt">
+            <div class="stamp-box stamp-box--red">
+              <small>Không</small>
+              <strong>Chất bảo quản</strong>
+            </div>
+            <div class="stamp-box stamp-box--ink">
+              <small>Không</small>
+              <strong>Muối / Gia vị</strong>
+            </div>
+            <div class="stamp-box stamp-box--blue">
+              <small>Không</small>
+              <strong>Gan</strong>
+            </div>
+          </div>
+
+          <div class="coat-badge-row" aria-label="4 nhóm dưỡng chất chính">
+            <span class="coat-badge">Taurine · Tim gà &amp; Tôm</span>
+            <span class="coat-badge">Omega-3 · Cá hồi</span>
+            <span class="coat-badge">Vit A &amp; Biotin · Lòng đỏ chín</span>
+            <span class="coat-badge">Chất xơ · Bí đỏ</span>
+          </div>
+
+          <ul class="tips-list">
+            <li><strong>Kết cấu mềm mịn chuẩn Pate Đẹt (~10–12% nước hấp):</strong> Giữ lại toàn bộ nước ngọt trong tô hấp và châm ấm vừa đủ lúc xay để pate mềm mượt như kem, để tủ mát vẫn mướt dễ liếm chứ không bị khô đặc cứng.</li>
+            <li><strong>Dùng riêng lòng đỏ trứng chín (8%):</strong> Giàu Vitamin A động vật gấp ~2,8 lần nguyên quả (bù đắp việc <em>không dùng gan</em>) và loại bỏ hoàn toàn <em>avidin</em> trong lòng trắng sống cản hấp thụ biotin dưỡng lông.</li>
+            <li><strong>An toàn bắt buộc theo từng vị:</strong> <strong>Vị Heo</strong> chỉ dùng nạc thăn bỏ mỡ và hấp chín kỹ 100% (ngừa virus <em>Aujeszky</em>); <strong>Vị Cá Hồi</strong> nấu chín kỹ (khử <em>thiaminase</em>) &amp; dò sạch xương dăm; <strong>Vị Tôm</strong> bóc sạch vỏ/chỉ lưng &amp; lưu ý mèo dị ứng hải sản.</li>
+            <li><strong>Dùng xen kẽ / trộn hạt:</strong> Rất lý tưởng làm bữa tươi đổi vị và cấp ẩm 2–5 bữa/tuần bên cạnh hạt hoàn chỉnh. Nếu mèo mới ăn lần đầu, trộn tăng dần cùng thức ăn quen trong 3–5 ngày.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         VIEW 4: NHẬT KÝ MẺ NẤU (DEDICATED BATCH HISTORY)
+         ===================================================== -->
+    <section class="view-screen" id="view-nhat-ky" data-view="nhat-ky" aria-labelledby="log-heading" hidden>
+      <div class="view-top-bar">
+        <div>
+          <span class="section-step-badge">Lưu trữ riêng tư trên trình duyệt</span>
+          <h1 class="section-title" id="log-heading">Nhật ký mẻ nấu của bé</h1>
+          <p class="section-desc">
+            Ghi lại từng mẻ đã nấu và độ hợp miệng của mèo để lần sau mở ra nạp lại đúng công thức bé thích chỉ với 1 chạm.
+          </p>
+        </div>
+
+        <div class="log-header-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="btnExportLog">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Xuất file JSON
+          </button>
+          <button type="button" class="btn btn-danger-ghost btn-sm" id="btnClearLog">
+            Xóa tất cả
+          </button>
+        </div>
+      </div>
+
+      <div class="log-screen-grid">
+        <!-- LEFT: SAVE CURRENT BATCH FORM CARD -->
+        <div class="card log-save-card">
+          <h2 class="card-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+              <polyline points="17 21 17 13 7 13 7 21"></polyline>
+              <polyline points="7 3 7 8 15 8"></polyline>
+            </svg>
+            Lưu mẻ đang tính hiện tại
+          </h2>
+
+          <div class="log-preview-box">
+            <div class="log-preview-top">
+              <span class="log-preview-dot" aria-hidden="true"></span>
+              <strong id="saveFormPreview">500g · Chuẩn dưỡng lông (5 phần × 100g)</strong>
+            </div>
+            <div class="log-preview-ings" id="saveFormIngTags"></div>
+          </div>
+
+          <form class="log-form-stack" id="saveBatchForm">
+            <div class="field-group">
+              <label class="field-label" for="batchNameInput">Tên mẻ nấu</label>
+              <input
+                id="batchNameInput"
+                class="text-input"
+                type="text"
+                placeholder="VD: Mẻ dưỡng lông đầu tuần"
+                maxlength="80"
+              />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="batchNoteInput">Ghi chú (độ sánh, phản ứng của bé mèo...)</label>
+              <textarea
+                id="batchNoteInput"
+                class="textarea-input"
+                rows="3"
+                placeholder="VD: Bé ăn sạch bách, lần sau giữ nguyên tỉ lệ này hoặc bớt 10ml nước"
+                maxlength="240"
+              ></textarea>
+            </div>
+
+            <div class="log-form-buttons">
+              <button type="submit" class="btn btn-primary" style="width:100%;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                Lưu vào nhật ký
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" data-goto-view="dinh-luong" style="width:100%;">
+                Quay lại chỉnh định lượng trước khi lưu
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- RIGHT: SAVED BATCHES LIST -->
+        <div class="log-history-col">
+          <div id="logContainer"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/pate-det-logo.png" alt="Logo Pate Đẹt" width="36" height="36" />
+        <div>
+          <strong>Pate Đẹt — Sổ Công Thức &amp; Tính Định Lượng</strong>
+          <p>Dữ liệu nhật ký lưu hoàn toàn cục bộ trên trình duyệt (<code>localStorage</code>), riêng tư &amp; không gửi ra ngoài.</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <button type="button" class="footer-tab-link" data-goto-view="dinh-luong">Định lượng</button>
+        <button type="button" class="footer-tab-link" data-goto-view="quy-trinh">Quy trình nấu</button>
+        <button type="button" class="footer-tab-link" data-goto-view="bao-quan">Bảo quản</button>
+        <button type="button" class="footer-tab-link" data-goto-view="nhat-ky">Nhật ký</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE 4-TAB BOTTOM NAVIGATION BAR -->
+  <nav class="mobile-tabbar" aria-label="Điều hướng di động 4 nhánh">
+    <button type="button" class="mobile-tab is-current" data-view-tab="dinh-luong" aria-current="page">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+        <line x1="8" y1="6" x2="16" y2="6"></line>
+        <line x1="8" y1="10" x2="10" y2="10"></line>
+        <line x1="14" y1="10" x2="16" y2="10"></line>
+        <line x1="8" y1="14" x2="10" y2="14"></line>
+        <line x1="14" y1="14" x2="16" y2="14"></line>
+      </svg>
+      <span>Định lượng</span>
+    </button>
+
+    <button type="button" class="mobile-tab" data-view-tab="quy-trinh">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 11l3 3L22 4"></path>
+        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+      </svg>
+      <span>Quy trình</span>
+    </button>
+
+    <button type="button" class="mobile-tab" data-view-tab="bao-quan">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+      </svg>
+      <span>Bảo quản</span>
+    </button>
+
+    <button type="button" class="mobile-tab" data-view-tab="nhat-ky">
+      <span class="mobile-tab-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        <span class="mobile-tab-badge" id="mobileBatchCount" hidden>0</span>
+      </span>
+      <span>Nhật ký</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
